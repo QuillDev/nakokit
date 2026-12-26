@@ -1,6 +1,13 @@
 # nakokit
 
-Interactive CLI scaffolder for QuillDev full-stack apps (Web, Electron, Android).
+An interactive starter generator for full-stack Nako-style web, desktop, and Android apps. Run one command to scaffold a dark-themed React + Bun app with end-to-end typed APIs, optional SQLite or Postgres, and optional desktop and Android shells, ready to ship.
+
+## Why nakokit
+
+- **Consistent Nako look out of the box.** Comes pre-wired with [nakomponents](https://github.com/QuillDev/nakomponents) and the near-black + pink theme.
+- **End-to-end type safety.** Shared typed client/server routes and schema validation with zero boilerplate.
+- **Pick only what you need.** Toggle SQLite, Postgres, Electron desktop, and Kotlin Android shells interactively or with CLI flags.
+- **One check command.** Ships with linting, typechecking, tests, and build verification wired up from the start.
 
 ## Usage
 
@@ -8,16 +15,9 @@ Interactive CLI scaffolder for QuillDev full-stack apps (Web, Electron, Android)
 bunx github:QuillDev/nakokit
 ```
 
-Or pass a name and flags directly:
+Or pass flags directly:
 
 ```bash
 bunx github:QuillDev/nakokit my-app --yes
 bunx github:QuillDev/nakokit my-app --yes --db postgres --no-android --no-desktop
 ```
-
-## What It Scaffolds
-
-- **Web + API (always included):** React 19, Vite 8, TypeScript (strict), Tailwind CSS v4, `nakomponents`, Elysia + `@elysiajs/eden` + **Zod** end-to-end validation and typed client, `bun run check` (`tsc`, `oxlint`, `react-doctor`, `bun test`, `vite build`).
-- **Database (`--db sqlite|postgres|none`):** **Kysely** query builder over **SQLite** (`bun:sqlite` WAL) or **Postgres** (`pg`) with `queryRows` / `queryOne` helpers that parse raw SQL results through Zod schemas.
-- **Electron desktop (optional):** Sandboxed Electron shell with a shared typed IPC contract (`shared/ipc.ts`), persisted window bounds, and `electron-builder` packaging.
-- **Android (optional):** Kotlin WebView shell (Gradle 9 / AGP 9) with edge-to-edge dark chrome, Custom Tabs, cookie persistence, and unit tests.
